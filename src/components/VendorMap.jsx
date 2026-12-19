@@ -18,6 +18,8 @@ const CENTER_ICON = L.divIcon({ className: '', html: '<div class="you-are-here">
 
 function FitView({ center, radius, vendors }) {
   const map = useMap()
+  // Only refit when the set of results changes, not on unrelated re-renders.
+  const key = vendors.map((v) => v.id).join('|')
   useEffect(() => {
     if (!center) return
     if (vendors.length) {
@@ -27,7 +29,8 @@ function FitView({ center, radius, vendors }) {
     } else {
       map.fitBounds(L.latLng(center.lat, center.lon).toBounds(radius * 2))
     }
-  }, [center, radius, vendors, map])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [center, radius, key, map])
   return null
 }
 

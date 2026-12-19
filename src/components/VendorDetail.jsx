@@ -11,7 +11,7 @@ function Row({ label, children }) {
   )
 }
 
-export default function VendorDetail({ vendor, origin, onClose }) {
+export default function VendorDetail({ vendor, origin, onClose, saved, onSave }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -34,6 +34,10 @@ export default function VendorDetail({ vendor, origin, onClose }) {
           <Row label="Phone">{vendor.phone && <a href={`tel:${vendor.phone.split(';')[0]}`}>{vendor.phone}</a>}</Row>
           <Row label="Website">{website && <a href={website} target="_blank" rel="noreferrer">{vendor.website}</a>}</Row>
           <Row label="Email">{vendor.email && <a href={`mailto:${vendor.email}`}>{vendor.email}</a>}</Row>
+          <Row label="Instagram">{vendor.instagram}</Row>
+          <Row label="Facebook">{vendor.facebook}</Row>
+          <Row label="WhatsApp">{vendor.whatsapp}</Row>
+          <Row label="Lead score">{vendor.leadScore != null && `${vendor.leadScore} / 100`}</Row>
           <Row label="Hours">{vendor.openingHours}</Row>
           <Row label="Cuisine">{vendor.cuisine}</Row>
           <Row label="Brand">{vendor.brand}</Row>
@@ -41,7 +45,10 @@ export default function VendorDetail({ vendor, origin, onClose }) {
           <Row label="Coordinates">{vendor.lat.toFixed(6)}, {vendor.lon.toFixed(6)}</Row>
         </dl>
         <div className="actions">
-          <a className="btn" href={links.osm} target="_blank" rel="noreferrer">Directions (OpenStreetMap)</a>
+          <button className="btn" onClick={() => onSave(vendor)} disabled={saved}>
+            {saved ? '★ Saved as lead' : '☆ Save as lead'}
+          </button>
+          <a className="btn secondary" href={links.osm} target="_blank" rel="noreferrer">Directions (OpenStreetMap)</a>
           <a className="btn secondary" href={links.google} target="_blank" rel="noreferrer">Directions (Google Maps)</a>
         </div>
         <p className="attribution">
