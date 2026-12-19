@@ -14,6 +14,21 @@ export const CATEGORIES = [
   { id: 'bakery', label: 'Bakeries', icon: '🥐', tags: [['shop', 'bakery']] },
 ]
 
-export const RADIUS_OPTIONS = [1000, 2000, 5000, 10000] // metres
+export const RADIUS_OPTIONS = [1000, 2000, 5000, 10000, 20000] // metres
 export const DEFAULT_RADIUS = 2000
-export const MAX_RESULTS = 200
+export const MAX_RESULTS = 500
+
+// Lead pipeline stages shown in the Saved leads view.
+export const LEAD_STATUSES = ['New', 'Contacted', 'Interested', 'Won', 'Lost']
+
+// Lead score (0–100). Tune the weights to match what you sell.
+// The defaults suit someone selling websites or digital marketing:
+// a business you can reach (phone/email) that has no website scores highest.
+export const LEAD_SCORE_WEIGHTS = {
+  hasPhone: 30,
+  hasEmail: 20,
+  noWebsite: 30,
+  noSocial: 5,
+  noOpeningHours: 5,
+  independent: 10, // not part of a chain/brand
+}
